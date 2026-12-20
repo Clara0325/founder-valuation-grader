@@ -527,12 +527,31 @@ textarea:focus { outline: none; border-color: var(--emerald); background: #fff; 
 
 .noscript-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 400; background: var(--red); color: #fff; padding: 12px 18px; font-weight: 700; text-align: center; }
 
+
+/* ---------- Benchmarks, comparisons & methodology (GEO/AEO) ---------- */
+.benchmarks { background: #fff; }
+.benchmarks .table-card + .table-card { margin-top: 22px; }
+.compare-table { min-width: 640px; }
+.compare-table caption { caption-side: top; text-align: left; font-size: .78rem; color: var(--slate-500); padding-bottom: 8px; }
+.compare-table td { white-space: normal; font-weight: 500; vertical-align: top; line-height: 1.5; }
+.band-table.compare-table tbody th { text-align: left; text-transform: none; letter-spacing: 0; font-size: .85rem; color: var(--navy-800); font-weight: 700; padding: 11px 10px; border-bottom: 1px solid var(--line-soft); white-space: normal; vertical-align: top; }
+.method-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
+.flag-method { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none; counter-reset: flag; }
+.flag-method li { position: relative; padding-left: 28px; font-size: .86rem; color: var(--slate-700); counter-increment: flag; }
+.flag-method li::before { content: counter(flag); position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; background: var(--emerald-soft); color: var(--emerald-dark); font-size: .68rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.method-item a { color: var(--blue); text-decoration: underline; text-decoration-color: rgba(37, 99, 235, .3); text-underline-offset: 2px; }
+.method-item .micro { font-size: .78rem; color: var(--slate-500); margin-top: 10px; }
+.def-list { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; gap: 0; margin: 0; }
+.def-list dt { font-weight: 700; color: var(--navy-800); font-size: .87rem; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line-soft); }
+.def-list dd { margin: 0; font-size: .87rem; color: var(--slate-700); padding: 11px 0; border-bottom: 1px solid var(--line-soft); line-height: 1.55; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
   .hero-copy { padding-top: 0; }
   .dash-grid { grid-template-columns: 1fr; }
   .method-grid { grid-template-columns: 1fr; }
+  .method-extra { grid-template-columns: 1fr; }
   .authority-grid { grid-template-columns: 1fr; gap: 28px; }
   .cta-band { flex-direction: column; align-items: flex-start; }
   .steps-grid { grid-template-columns: 1fr; }
@@ -563,6 +582,10 @@ textarea:focus { outline: none; border-color: var(--emerald); background: #fff; 
   .faq summary { padding: 15px 16px; font-size: .93rem; }
   .faq details p { padding: 0 16px 15px; }
   .band-table { min-width: 520px; }
+  .compare-table { min-width: 560px; }
+  .def-list { grid-template-columns: 1fr; }
+  .def-list dt { padding-bottom: 2px; border-bottom: 0; }
+  .def-list dd { padding-top: 0; }
 }
 
 @media (max-width: 420px) {

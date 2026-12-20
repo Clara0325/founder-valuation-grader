@@ -3,89 +3,334 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ValuLens — Investor-Grade Valuation &amp; Pitch Deck Grader</title>
-  <meta name="description" content="Free instant pre-money valuation range, Investor Readiness Score and top red flags for Pre-Seed to Series A founders. Built by a USCPA &amp; M&amp;A advisor (100+ deals advised). Your numbers never leave your browser.">
-  <meta name="keywords" content="startup valuation calculator, pre-money valuation, VC valuation multiples, pitch deck grader, investor readiness score, ARR multiple, pre-seed valuation, seed valuation, Series A valuation, rule of 40, burn multiple">
-  <meta name="author" content="Clara Jeong, USCPA — Starion Partners">
-  <meta name="robots" content="index,follow">
+  <title>ValuLens — Startup Valuation Calculator &amp; Pitch Deck Grader</title>
+  <meta name="description" content="Free startup valuation calculator for Pre-Seed to Series A: pre-money valuation range, Investor Readiness Score and top red flags. Built by a USCPA.">
+  <meta name="keywords" content="startup valuation calculator, pre-money valuation calculator, pre-money valuation, startup valuation, VC valuation multiples 2026, ARR multiple, EV/ARR, pre-seed valuation, seed valuation, Series A valuation, pitch deck grader, pitch deck review, investor readiness score, startup red flags, rule of 40, burn multiple, SaaS valuation multiples, gross margin benchmark, startup runway">
+  <meta name="author" content="Clara Jeong, USCPA — Founder &amp; CEO, Starion Partners">
+  <meta name="application-name" content="ValuLens">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#0A1628">
   <link rel="canonical" href="https://founder-valuation-grader.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://founder-valuation-grader.vercel.app/">
+  <link rel="alternate" hreflang="x-default" href="https://founder-valuation-grader.vercel.app/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt — AI-readable summary" href="https://founder-valuation-grader.vercel.app/llms.txt">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ValuLens">
-  <meta property="og:title" content="ValuLens — Investor-Grade Valuation &amp; Pitch Deck Grader">
+  <meta property="og:title" content="ValuLens — Startup Valuation Calculator &amp; Investor-Grade Pitch Deck Grader">
   <meta property="og:description" content="Know your pre-money valuation range, Investor Readiness Score and the red flags VCs will spot — in 30 seconds. Free &amp; private. Built by a USCPA &amp; M&amp;A advisor (100+ deals advised).">
   <meta property="og:url" content="https://founder-valuation-grader.vercel.app/">
   <meta property="og:image" content="https://founder-valuation-grader.vercel.app/og-image.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ValuLens — Investor-Grade Valuation &amp; Pitch Deck Grader">
+  <meta property="og:image:alt" content="ValuLens — Startup Valuation Calculator and Pitch Deck Grader">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ValuLens — Investor-Grade Valuation &amp; Pitch Deck Grader">
+  <meta name="twitter:title" content="ValuLens — Startup Valuation Calculator &amp; Pitch Deck Grader">
   <meta name="twitter:description" content="Free instant pre-money valuation range, Investor Readiness Score and top red flags for Pre-Seed to Series A founders.">
   <meta name="twitter:image" content="https://founder-valuation-grader.vercel.app/og-image.png">
+  <meta name="twitter:image:alt" content="ValuLens — Startup Valuation Calculator and Pitch Deck Grader">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
 
+  <!-- Structured data: Organization, Person, WebSite, WebPage, WebApplication, HowTo, BreadcrumbList, FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "@id": "https://founder-valuation-grader.vercel.app/#app",
-        "name": "ValuLens — Investor-Grade Valuation & Pitch Deck Grader",
-        "url": "https://founder-valuation-grader.vercel.app/",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Any",
-        "browserRequirements": "Requires JavaScript",
-        "description": "Free client-side valuation range, Investor Readiness Score and red-flag grader for Pre-Seed to Series A founders.",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "creator": {
-          "@type": "Person",
-          "name": "Clara Jeong, USCPA",
-          "jobTitle": "Founder & CEO, Starion Partners",
-          "worksFor": { "@type": "Organization", "name": "Starion Partners", "url": "https://www.starion.partners/" }
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://founder-valuation-grader.vercel.app/#organization",
+      "name": "Starion Partners",
+      "url": "https://www.starion.partners/",
+      "description": "Investment, M&A and growth advisory firm founded by Clara Jeong, USCPA.",
+      "founder": {
+        "@id": "https://founder-valuation-grader.vercel.app/#clara-jeong"
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://founder-valuation-grader.vercel.app/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a good pre-money valuation for a Seed SaaS startup in 2026?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Seed SaaS companies typically price at roughly 5–10x ARR in 2026, moving to the top of the band with 100%+ YoY growth, 75%+ gross margins and efficient burn. Companies with less than ~$100K ARR are mostly priced on a stage anchor (team, market, evidence) rather than a revenue multiple." }
-          },
-          {
-            "@type": "Question",
-            "name": "How do investors value a pre-revenue startup?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Pre-revenue and pre-seed companies are priced on team, market size and evidence of demand (pilots, LOIs, design partners, waitlist). ValuLens starts from stage anchor ranges and adjusts for sector and quality signals such as runway and capital efficiency." }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the Rule of 40?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The Rule of 40 adds YoY growth rate to gross margin (or profit margin). A score of 40% or more is the common shorthand for a healthy balance between growth and profitability; below 20% signals slow growth at low margin." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is ValuLens accurate or a formal appraisal?",
-            "acceptedAnswer": { "@type": "Answer", "text": "ValuLens gives an indicative, model-based range using public 2026 market multiple bands and benchmark adjustments. It is not a fairness opinion, appraisal or investment advice. Actual pricing depends on team, market, IP, traction quality, competitive tension and negotiation." }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my financial data private?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The valuation engine runs entirely in your browser. Your revenue, burn, runway and pitch summary are never uploaded or stored on a server." }
-          }
-        ]
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Seoul",
+        "addressCountry": "KR"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://founder-valuation-grader.vercel.app/#clara-jeong",
+      "name": "Clara Jeong, USCPA",
+      "alternateName": [
+        "Clara Jeong",
+        "Clara Jeong, USCPA"
+      ],
+      "jobTitle": "Founder & CEO, Starion Partners",
+      "description": "USCPA and M&A / valuation advisor with 100+ M&A and valuation deals advised across KMX and BridgeCode; previously Kim & Chang, KOTRA, a US accounting firm and Vice President at TB Investment (private equity); active Washington State CPA license.",
+      "worksFor": {
+        "@id": "https://founder-valuation-grader.vercel.app/#organization"
+      },
+      "url": "https://www.starion.partners/",
+      "sameAs": [
+        "https://www.linkedin.com/in/clara-jeong-452a385"
+      ],
+      "knowsAbout": [
+        "Startup valuation",
+        "Pre-money valuation",
+        "M&A advisory",
+        "Valuation multiples",
+        "Pitch deck review",
+        "Financial modeling",
+        "Rule of 40",
+        "Burn multiple",
+        "US CPA"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://founder-valuation-grader.vercel.app/#website",
+      "url": "https://founder-valuation-grader.vercel.app/",
+      "name": "ValuLens",
+      "alternateName": "ValuLens — Investor-Grade Valuation & Pitch Deck Grader",
+      "description": "Free startup valuation calculator and pitch deck grader for Pre-Seed to Series A founders.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://founder-valuation-grader.vercel.app/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://founder-valuation-grader.vercel.app/#webpage",
+      "url": "https://founder-valuation-grader.vercel.app/",
+      "name": "ValuLens — Startup Valuation Calculator & Pitch Deck Grader",
+      "description": "Free startup valuation calculator for Pre-Seed to Series A founders: pre-money valuation range, Investor Readiness Score and top red flags.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://founder-valuation-grader.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://founder-valuation-grader.vercel.app/#app"
+      },
+      "mainEntity": {
+        "@id": "https://founder-valuation-grader.vercel.app/#app"
+      },
+      "author": {
+        "@id": "https://founder-valuation-grader.vercel.app/#clara-jeong"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://founder-valuation-grader.vercel.app/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "breadcrumb": {
+        "@id": "https://founder-valuation-grader.vercel.app/#breadcrumb"
+      }
+    },
+    {
+      "@type": [
+        "WebApplication",
+        "SoftwareApplication"
+      ],
+      "@id": "https://founder-valuation-grader.vercel.app/#app",
+      "name": "ValuLens — Startup Valuation Calculator & Pitch Deck Grader",
+      "url": "https://founder-valuation-grader.vercel.app/",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Startup valuation calculator and pitch deck grader",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en",
+      "description": "Free browser-based startup valuation calculator and pitch deck grader for Pre-Seed to Series A founders. Returns an estimated pre-money valuation range, a 0–100 Investor Readiness Score and the top 3 investor red flags; paid $49 Memo and $199 Advisor Review tiers add the full 10-point red-flag analysis and an advisor deck review.",
+      "featureList": [
+        "Estimated pre-money valuation range (low, midpoint, high) with implied ARR multiple",
+        "Investor Readiness Score from 0 to 100 across seven weighted factors",
+        "10-point investor red-flag checklist with severity and fix roadmap",
+        "2026 EV/ARR benchmark bands for SaaS, AI, Fintech, Consumer and Commerce",
+        "Stage anchors and quality-factor adjustments for Pre-Seed, Seed and Series A",
+        "Rule of 40 and burn-multiple analysis",
+        "Pitch summary evidence check for quantified traction",
+        "Fully client-side: financial inputs never leave the browser"
+      ],
+      "creator": {
+        "@id": "https://founder-valuation-grader.vercel.app/#clara-jeong"
+      },
+      "publisher": {
+        "@id": "https://founder-valuation-grader.vercel.app/#organization"
+      },
+      "isRelatedTo": {
+        "@id": "https://founder-valuation-grader.vercel.app/#howto"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free Valuation & Readiness Grader",
+          "description": "Estimated pre-money valuation range, Investor Readiness Score and the top 3 of 10 investor red flags.",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://founder-valuation-grader.vercel.app/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Full Investor-Grade Valuation & 10-Point Red-Flag Memo",
+          "description": "All 10 red-flag checks with severity and fix roadmap, full valuation breakdown, investor-ready one-page summary; 2-page PDF and private web report within 24 hours.",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://yukyong.gumroad.com/l/valulens-memo"
+        },
+        {
+          "@type": "Offer",
+          "name": "1:1 Async Deal-Advisor Deck & Financial Model Review",
+          "description": "Everything in the $49 Memo plus a slide-by-slide async video review of the pitch deck, financial-model and cap-table check, and three rounds of email Q&A over two weeks; delivered within 5 business days.",
+          "price": "199",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://yukyong.gumroad.com/l/valulens-advisor-review"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://founder-valuation-grader.vercel.app/#howto",
+      "name": "How ValuLens grades a startup in three steps",
+      "description": "Enter eight numbers, get an estimated pre-money valuation range and Investor Readiness Score, then fix the red flags investors will spot first.",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter your numbers",
+          "text": "Enter startup stage, sector, ARR or monthly revenue, YoY growth, gross margin, monthly burn, runway and a short traction summary."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Get your range and score",
+          "text": "ValuLens applies 2026 EV/ARR multiple bands, stage anchors and quality adjustments to estimate your pre-money valuation range, then scores investor readiness across seven weighted factors."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Fix the red flags first",
+          "text": "See the top three red flags investors will spot for free, then unlock all ten checks and a fix roadmap in the $49 full memo."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://founder-valuation-grader.vercel.app/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ValuLens Home",
+          "item": "https://founder-valuation-grader.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Methodology",
+          "item": "https://founder-valuation-grader.vercel.app/#methodology"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Benchmarks & Comparison",
+          "item": "https://founder-valuation-grader.vercel.app/#benchmarks"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Reports & Pricing",
+          "item": "https://founder-valuation-grader.vercel.app/#pricing"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "FAQ",
+          "item": "https://founder-valuation-grader.vercel.app/#faq"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://founder-valuation-grader.vercel.app/#faq",
+      "isPartOf": {
+        "@id": "https://founder-valuation-grader.vercel.app/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a good pre-money valuation for a Seed SaaS startup in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seed SaaS companies typically price at roughly 5–10× ARR in 2026, moving to the top of the band with 100%+ YoY growth, 75%+ gross margins and efficient burn. Below about $100K ARR, investors mostly price a stage anchor — team, market and evidence — rather than a revenue multiple."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do investors value a pre-revenue or Pre-Seed startup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pre-revenue and pre-seed companies are priced on team, market size and evidence of demand — pilots, LOIs, design partners, waitlist growth — not on a revenue multiple. ValuLens starts from a Pre-Seed stage anchor of roughly $1.5M–$4.5M pre-money, scaled by sector (0.75× for Commerce to 1.25× for AI) and adjusted for quality signals such as runway and capital efficiency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What EV/ARR multiples do SaaS, AI and fintech startups get at Seed and Series A in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ValuLens uses these illustrative 2026 bands: SaaS 5.0–10.0× ARR at Seed and 6.5–12.0× at Series A; AI 8.0–16.0× and 9.0–18.0×; Fintech 4.5–9.0× and 5.5–10.5×; Consumer 2.5–5.5× and 3.0–6.5×; Commerce / Marketplace 2.0–4.5× and 2.5–5.5×. The band is multiplied by a quality factor of 0.55–1.45 built from growth, gross margin, capital efficiency and runway."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good burn multiple, and what are the benchmarks by stage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Burn multiple is annual burn divided by annual revenue — how many dollars you burn for every dollar of revenue. ValuLens treats 4× or below as acceptable and above 10× as a red flag; top-quartile Seed companies run under 2–3× and strong Series A profiles under 1.5×. Runway of 18+ months is rewarded, under 9 months is a warning and under 6 months is a red flag."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Rule of 40?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Rule of 40 adds your YoY growth rate to your gross margin (or profit margin). A score of 40% or more is the common shorthand for a healthy growth–profitability balance; below 20% signals slow growth at low margin. ValuLens gives it 8 of the 100 points in the Investor Readiness Score and treats it as most meaningful from Seed onward."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is ValuLens — is it a formal appraisal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ValuLens gives an indicative, model-based range using public 2026 valuation multiple bands and benchmark adjustments — the same logic an analyst uses in a first-pass screen. It is not a fairness opinion, appraisal or investment advice. Actual pricing depends on team, IP, customer quality, competitive tension and negotiation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my financial data private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The entire valuation engine runs in your browser. Your revenue, burn, runway and pitch summary are never uploaded or stored on our servers. If you request a paid report, you choose to share it by email."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I get in the $49 Memo and the $199 Advisor Review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The $49 Full Investor-Grade Valuation & 10-Point Red-Flag Memo gives you all 10 red-flag checks with severity and a fix roadmap, your complete valuation breakdown and an investor-ready one-page summary, delivered within 24 hours. The $199 1:1 Async Deal-Advisor Review adds a slide-by-slide async video review of your pitch deck, a financial-model and cap-table sanity check, and three rounds of email Q&A over two weeks, delivered within 5 business days."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -104,6 +349,7 @@
     <nav class="site-nav" aria-label="Primary">
       <a href="#grader">Grader</a>
       <a href="#methodology">Methodology</a>
+      <a href="#benchmarks">Benchmarks</a>
       <a href="#pricing">Reports</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -447,6 +693,118 @@
           </div>
         </div>
       </div>
+
+      <!-- E-E-A-T: red-flag methodology, author, sources, disclaimer -->
+      <div class="method-extra">
+        <div class="method-item">
+          <h4>How the 10-point red-flag checklist is built</h4>
+          <ol class="flag-method">
+            <li><strong>Runway</strong> — months of cash left. Under 6 months is a financing emergency; 9–12 months is adequate; 12–18+ months is healthy.</li>
+            <li><strong>Capital efficiency</strong> — annual burn ÷ annual revenue (burn multiple). Acceptable at 4× or below, a warning above 4×, a red flag above 10×.</li>
+            <li><strong>Gross margin</strong> — compared with the sector benchmark: 78% SaaS, 62% AI, 60% Fintech, 55% Consumer, 42% Commerce / Marketplace.</li>
+            <li><strong>Growth durability</strong> — YoY growth against the stage benchmark: 150% Pre-Seed, 100% Seed, 70% Series A.</li>
+            <li><strong>Rule of 40</strong> — YoY growth % + gross margin %. 40+ is healthy; below 20 is a red flag.</li>
+            <li><strong>Traction scale</strong> — ARR against the typical stage target: $120K Pre-Seed, $750K Seed, $4.0M Series A.</li>
+            <li><strong>Valuation–growth multiple</strong> — whether the implied EV/ARR multiple is supported by your growth rate.</li>
+            <li><strong>Funding gap to 18 months</strong> — the raise you need to reach an 18-month cash buffer.</li>
+            <li><strong>Pitch evidence</strong> — whether your summary contains quantified, verifiable proof (ARR, growth, retention, pipeline, LOIs).</li>
+            <li><strong>Overall readiness</strong> — the 0–100 Investor Readiness Score across seven weighted factors.</li>
+          </ol>
+        </div>
+        <div class="method-item">
+          <h4>Author, sources &amp; standards</h4>
+          <p>ValuLens is built and maintained by <strong>Clara Jeong, USCPA</strong> — Founder &amp; CEO of <a href="https://www.starion.partners/" target="_blank" rel="noopener">Starion Partners</a>, an investment, M&amp;A and growth advisory firm in Seoul. Her practice rests on 100+ M&amp;A and valuation engagements advised across KMX and BridgeCode, earlier roles at Kim &amp; Chang, KOTRA, a US accounting firm and as Vice President at TB Investment (private equity), and an active Washington State CPA license.</p>
+          <p>The 2026 multiple bands, gross-margin benchmarks and rules of thumb are informed by public SaaS and private-market data — including <a href="https://carta.com/data/" target="_blank" rel="noopener">Carta Data Desk (State of Private Markets)</a>, <a href="https://www.saas-capital.com/research/" target="_blank" rel="noopener">SaaS Capital Research</a> and the <a href="https://cloudindex.bvp.com/" target="_blank" rel="noopener">BVP Cloud Index</a> — and by deal experience. Figures on this site are illustrative, updated periodically and are not a quote for any specific transaction.</p>
+          <p class="micro">Last updated 20 December 2026 · Questions or corrections: <a href="mailto:clara@starion.partners">clara@starion.partners</a> · <a href="https://www.linkedin.com/in/clara-jeong-452a385" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENCHMARKS & COMPARISONS (GEO/AEO) ============ -->
+  <section class="section benchmarks" id="benchmarks" aria-labelledby="benchmarks-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Benchmarks &amp; comparison</span>
+        <h2 id="benchmarks-title">Pre-Seed vs Seed vs Series A: 2026 startup benchmarks at a glance</h2>
+        <p>Every number below is the same benchmark data the ValuLens engine uses. Use the table to sanity-check your own metrics before you run the free grader — or to see which stage benchmark you are being measured against.</p>
+      </div>
+
+      <div class="table-card">
+        <h3>Stage benchmark table (2026 model)</h3>
+        <div class="table-scroll">
+          <table class="band-table compare-table">
+            <caption>Pre-Seed, Seed and Series A benchmarks used by the ValuLens valuation and readiness engine (2026).</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Pre-Seed</th>
+                <th scope="col">Seed</th>
+                <th scope="col">Series A</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Typical ARR target</th><td>$120K</td><td>$750K</td><td>$4.0M</td></tr>
+              <tr><th scope="row">YoY growth benchmark</th><td>150%</td><td>100%</td><td>70%</td></tr>
+              <tr><th scope="row">Gross margin benchmark (SaaS)</th><td>78%</td><td>78%</td><td>78%</td></tr>
+              <tr><th scope="row">Gross margin benchmark (AI / Fintech / Consumer / Commerce)</th><td>62% / 60% / 55% / 42%</td><td>62% / 60% / 55% / 42%</td><td>62% / 60% / 55% / 42%</td></tr>
+              <tr><th scope="row">Runway target</th><td>18+ months</td><td>18+ months</td><td>18+ months</td></tr>
+              <tr><th scope="row">Burn multiple (annual burn ÷ annual revenue)</th><td>Not meaningful pre-revenue — demand evidence matters more</td><td>Under 2–3× is top quartile; above 4× is a warning, above 10× is a red flag</td><td>Under 1.5× is strong; above 4× is a warning</td></tr>
+              <tr><th scope="row">Valuation method</th><td>Stage anchor $1.5M–$4.5M × sector factor (0.75–1.25) × quality factor</td><td>5.0–10.0× ARR (SaaS) or $3.5M–$8.5M anchor under ~$750K ARR; blended in between</td><td>6.5–12.0× ARR (SaaS); 0.8× discount under $1M ARR</td></tr>
+              <tr><th scope="row">Valuation multiple (SaaS)</th><td>Anchor-driven — no revenue multiple</td><td>5.0–10.0× ARR</td><td>6.5–12.0× ARR</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Runway: 18+ months is rewarded, under 12 months is watched closely, under 9 months is a warning and under 6 months is a red flag. The quality factor (0.55–1.45) adjusts the band for growth, gross margin, capital efficiency and runway.</p>
+      </div>
+
+      <div class="table-card">
+        <h3>Free Grader vs $49 Memo vs $199 Advisor Review</h3>
+        <div class="table-scroll">
+          <table class="band-table compare-table">
+            <caption>What each ValuLens tier includes.</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you get</th>
+                <th scope="col">Free Grader ($0)</th>
+                <th scope="col">$49 Memo</th>
+                <th scope="col">$199 Advisor Review</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Pre-money valuation range and midpoint</th><td>Yes — instant</td><td>Yes, with full breakdown</td><td>Yes, with full breakdown</td></tr>
+              <tr><th scope="row">Investor Readiness Score (0–100)</th><td>Yes — 7 weighted factors</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Red-flag checklist</th><td>Top 3 of 10</td><td>All 10 checks, severity and fix roadmap</td><td>All 10 checks, severity and fix roadmap</td></tr>
+              <tr><th scope="row">Valuation breakdown and benchmark comparison</th><td>Method and band shown</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Investor-ready one-page summary</th><td>—</td><td>Yes — deck appendix</td><td>Yes — deck appendix</td></tr>
+              <tr><th scope="row">Pitch deck review</th><td>—</td><td>—</td><td>Slide-by-slide async video review (15–20 min)</td></tr>
+              <tr><th scope="row">Financial model and cap-table check</th><td>—</td><td>—</td><td>Yes — runway, burn multiple, cap table, dilution</td></tr>
+              <tr><th scope="row">Email Q&amp;A</th><td>—</td><td>One follow-up question</td><td>Three rounds over two weeks</td></tr>
+              <tr><th scope="row">Delivery</th><td>Instant, in your browser</td><td>2-page PDF + private web report within 24 hours</td><td>Within 5 business days</td></tr>
+              <tr><th scope="row">Price</th><td>$0</td><td>$49 one-time</td><td>$199 one-time</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Checkout is handled by Gumroad (Visa, Mastercard, Amex and PayPal accepted). Not satisfied after delivery? Reply within 7 days for a full refund.</p>
+      </div>
+
+      <div class="table-card">
+        <h3>Key terms, defined</h3>
+        <dl class="def-list">
+          <dt>Pre-money valuation</dt>
+          <dd>The value investors put on your company before new money goes in. ValuLens estimates a low, midpoint and high pre-money figure from your stage, sector and quality signals.</dd>
+          <dt>ARR (annual recurring revenue)</dt>
+          <dd>Monthly recurring revenue × 12. ARR is the denominator of the EV/ARR multiple that drives Seed and Series A pricing.</dd>
+          <dt>EV/ARR multiple</dt>
+          <dd>Enterprise value divided by ARR. In the 2026 model, Seed SaaS companies price at roughly 5.0–10.0× ARR and Series A SaaS at 6.5–12.0×.</dd>
+          <dt>Burn multiple</dt>
+          <dd>Annual burn divided by annual revenue — how many dollars you burn for each dollar of revenue. Top-quartile Seed companies run under 2–3×; strong Series A profiles under 1.5×.</dd>
+          <dt>Rule of 40</dt>
+          <dd>YoY growth % plus gross margin (or profit margin) %. A score of 40 or more is the common shorthand for a healthy balance of growth and profitability.</dd>
+          <dt>Investor Readiness Score</dt>
+          <dd>ValuLens's 0–100 score across seven weighted factors: traction scale (22), growth (18), runway (16), gross margin (14), capital efficiency (14), Rule of 40 (8) and quantified pitch evidence (8).</dd>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -519,35 +877,43 @@
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="section faq" id="faq">
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="container faq-wrap">
       <div class="section-head center">
         <span class="section-kicker">FAQ</span>
-        <h2>Questions founders ask</h2>
+        <h2 id="faq-title">Questions founders ask</h2>
       </div>
       <details>
         <summary>What is a good pre-money valuation for a Seed SaaS startup in 2026?</summary>
-        <p>Seed SaaS companies typically price at roughly 5–10× ARR, moving to the top of the band with 100%+ YoY growth, 75%+ gross margins and efficient burn. Below about $100K ARR, investors mostly price a stage anchor — team, market and evidence — rather than a revenue multiple.</p>
+        <p>Seed SaaS companies typically price at roughly 5–10× ARR in 2026, moving to the top of the band with 100%+ YoY growth, 75%+ gross margins and efficient burn. Below about $100K ARR, investors mostly price a stage anchor — team, market and evidence — rather than a revenue multiple.</p>
       </details>
       <details>
-        <summary>How do investors value a pre-revenue startup?</summary>
-        <p>Pre-revenue and pre-seed companies are priced on team, market size and evidence of demand: pilots, LOIs, design partners, waitlist growth. ValuLens starts from stage anchor ranges scaled by sector and adjusted for quality signals such as runway and capital efficiency.</p>
+        <summary>How do investors value a pre-revenue or Pre-Seed startup?</summary>
+        <p>Pre-revenue and pre-seed companies are priced on team, market size and evidence of demand — pilots, LOIs, design partners, waitlist growth — not on a revenue multiple. ValuLens starts from a Pre-Seed stage anchor of roughly $1.5M–$4.5M pre-money, scaled by sector (0.75× for Commerce to 1.25× for AI) and adjusted for quality signals such as runway and capital efficiency.</p>
+      </details>
+      <details>
+        <summary>What EV/ARR multiples do SaaS, AI and fintech startups get at Seed and Series A in 2026?</summary>
+        <p>ValuLens uses these illustrative 2026 bands: SaaS 5.0–10.0× ARR at Seed and 6.5–12.0× at Series A; AI 8.0–16.0× and 9.0–18.0×; Fintech 4.5–9.0× and 5.5–10.5×; Consumer 2.5–5.5× and 3.0–6.5×; Commerce / Marketplace 2.0–4.5× and 2.5–5.5×. The band is multiplied by a quality factor of 0.55–1.45 built from growth, gross margin, capital efficiency and runway.</p>
+      </details>
+      <details>
+        <summary>What is a good burn multiple, and what are the benchmarks by stage?</summary>
+        <p>Burn multiple is annual burn divided by annual revenue — how many dollars you burn for every dollar of revenue. ValuLens treats 4× or below as acceptable and above 10× as a red flag; top-quartile Seed companies run under 2–3× and strong Series A profiles under 1.5×. Runway of 18+ months is rewarded, under 9 months is a warning and under 6 months is a red flag.</p>
       </details>
       <details>
         <summary>What is the Rule of 40?</summary>
-        <p>Add your YoY growth rate to your gross margin (or profit margin). A score of 40% or more is the common shorthand for a healthy growth–profitability balance; below 20% signals slow growth at low margin. It matters most from Seed onward.</p>
+        <p>The Rule of 40 adds your YoY growth rate to your gross margin (or profit margin). A score of 40% or more is the common shorthand for a healthy growth–profitability balance; below 20% signals slow growth at low margin. ValuLens gives it 8 of the 100 points in the Investor Readiness Score and treats it as most meaningful from Seed onward.</p>
       </details>
       <details>
-        <summary>How accurate is ValuLens?</summary>
-        <p>It gives an indicative, model-based range using public 2026 valuation multiple bands and benchmark adjustments — the same logic an analyst uses in a first-pass screen. It is not a fairness opinion or appraisal. Actual pricing depends on team, IP, customer quality, competitive tension and negotiation.</p>
+        <summary>How accurate is ValuLens — is it a formal appraisal?</summary>
+        <p>ValuLens gives an indicative, model-based range using public 2026 valuation multiple bands and benchmark adjustments — the same logic an analyst uses in a first-pass screen. It is not a fairness opinion, appraisal or investment advice. Actual pricing depends on team, IP, customer quality, competitive tension and negotiation.</p>
       </details>
       <details>
-        <summary>Is my data private?</summary>
-        <p>Yes. The entire engine runs in your browser. Your revenue, burn, runway and pitch summary are never uploaded or stored on our servers. If you request a paid report, you choose to share it by email.</p>
+        <summary>Is my financial data private?</summary>
+        <p>Yes. The entire valuation engine runs in your browser. Your revenue, burn, runway and pitch summary are never uploaded or stored on our servers. If you request a paid report, you choose to share it by email.</p>
       </details>
       <details>
-        <summary>What do I get in the $49 and $199 reports?</summary>
-        <p>The $49 Memo is the full 10-point red-flag analysis with a fix roadmap, your complete valuation breakdown and an investor-ready one-page summary, delivered in 24 hours. The $199 Review adds a slide-by-slide async video review of your pitch deck, a financial-model and cap-table sanity check, and three rounds of email Q&amp;A over two weeks.</p>
+        <summary>What do I get in the $49 Memo and the $199 Advisor Review?</summary>
+        <p>The $49 Full Investor-Grade Valuation &amp; 10-Point Red-Flag Memo gives you all 10 red-flag checks with severity and a fix roadmap, your complete valuation breakdown and an investor-ready one-page summary, delivered within 24 hours. The $199 1:1 Async Deal-Advisor Review adds a slide-by-slide async video review of your pitch deck, a financial-model and cap-table sanity check, and three rounds of email Q&amp;A over two weeks, delivered within 5 business days.</p>
       </details>
     </div>
   </section>
@@ -571,6 +937,7 @@
       <ul>
         <li><a href="#grader">Free Grader</a></li>
         <li><a href="#methodology">Methodology</a></li>
+        <li><a href="#benchmarks">Stage Benchmarks</a></li>
         <li><a href="#pricing">$49 Memo</a></li>
         <li><a href="#pricing">$199 Review</a></li>
       </ul>
