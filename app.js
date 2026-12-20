@@ -31,7 +31,7 @@
 
   var STAGES = {
     preseed: { label: 'Pre-Seed', targetArr: 120000,   growthBench: 150, anchor: [1500000, 2800000, 4500000] },
-    seed:    { label: 'Seed',     targetArr: 1000000,  growthBench: 100, anchor: [3500000, 5800000, 8500000], blendMinRev: 50000, blendTargetRev: 750000 },
+    seed:    { label: 'Seed',     targetArr: 750000,   growthBench: 100, anchor: [3500000, 5800000, 8500000], blendMinRev: 50000, blendTargetRev: 750000 },
     seriesa: { label: 'Series A', targetArr: 4000000,  growthBench: 70,  anchor: [10000000, 15000000, 22000000] }
   };
 
@@ -214,9 +214,9 @@
     var tractionS = clamp(0.08 + 0.92 * Math.sqrt(Math.max(tractionRatio, 0)), 0, 1);
 
     var growthRatio = i.growth / S.growthBench;
-    var growthS = clamp(0.2 + 0.6 * growthRatio, 0.2, 1);
+    var growthS = (i.revenue <= 0 && i.stage === 'preseed') ? 0.6 : clamp(0.2 + 0.6 * growthRatio, 0.2, 1);
 
-    var marginS = clamp(0.55 + ((i.grossMargin - sec.gmBench) / 100) * 1.8, 0.15, 1);
+    var marginS = clamp(0.7 + ((i.grossMargin - sec.gmBench) / 100) * 1.5, 0.15, 1);
 
     var effS = eff >= 1 ? 1 : eff >= 0.5 ? 0.85 : eff >= 0.25 ? 0.7 : eff >= 0.1 ? 0.5 : eff >= 0.05 ? 0.3 : 0.15;
 
@@ -299,18 +299,22 @@
       add(3, 7, 'fail', 'Gross margin ' + i.grossMargin + '% vs ' + sec.gmBench + '% ' + sec.short + ' benchmark',
         'Your margin is ' + Math.abs(mDelta) + ' points below the sector benchmark. Investors will discount revenue quality and ask whether the business can ever earn software-like margins.',
         'Lift margin toward ' + sec.gmBench + '%+: raise prices, shift mix to recurring/software revenue, or cut COGS.');
-    } else if (mDelta < 0) {
+    } else if (mDelta < -3) {
       add(3, 7, 'warn', 'Gross margin below benchmark (' + i.grossMargin + '% vs ' + sec.gmBench + '%)',
         'You are ' + Math.abs(mDelta) + ' points under the ' + sec.short + ' benchmark. Fixable, but investors will ask for the path to ' + sec.gmBench + '%+.',
         'Show a 12–24 month margin bridge (pricing, hosting efficiency, mix).');
     } else {
-      add(3, 7, 'pass', 'Gross margin ' + i.grossMargin + '% — at or above the ' + sec.gmBench + '% benchmark',
-        mDelta >= 10 ? 'Top-quartile margin for ' + sec.short + ' — a real leverage point in pricing.' : 'In line with the ' + sec.short + ' benchmark.', '');
+      add(3, 7, 'pass',
+        mDelta >= 0 ? 'Gross margin ' + i.grossMargin + '% — at or above the ' + sec.gmBench + '% benchmark' : 'Gross margin ' + i.grossMargin + '% — in line with the ' + sec.gmBench + '% benchmark',
+        mDelta < 0 ? 'Within 3 points of the ' + sec.short + ' benchmark — investors will treat it as in line.' : mDelta >= 10 ? 'Top-quartile margin for ' + sec.short + ' — a real leverage point in pricing.' : 'In line with the ' + sec.short + ' benchmark.', '');
     }
 
     /* 4 — Growth */
     var gRatio = i.growth / S.growthBench;
-    if (gRatio < 0.5) {
+    if (i.revenue <= 0 && i.stage === 'preseed') {
+      add(4, 8, 'pass', 'Growth not yet measurable (pre-revenue)',
+        'At pre-seed without revenue, investors look at engagement, pipeline and waitlist growth rather than YoY revenue growth.', '');
+    } else if (gRatio < 0.5) {
       add(4, 8, 'fail', 'Growth ' + i.growth + '% — well below the ' + S.growthBench + '% ' + S.label + ' benchmark',
         'At this pace investors will question product-market fit and whether the next round is a down-round risk.',
         'Bring a 3–6 month re-acceleration trend (channel tests, pricing, retention) before raising.');
@@ -352,11 +356,11 @@
           'The typical ' + S.label + ' company raises with roughly ' + money(S.targetArr) + '+ ARR. Without revenue, expect Seed-level pricing at best.',
           'Target ' + money(S.targetArr) + '+ ARR or reframe the raise as Seed/Pre-Seed.');
       }
-    } else if (tRatio < 0.25) {
+    } else if (tRatio < 0.2) {
       add(6, 7, 'fail', 'Revenue ' + money(i.revenue) + ' is far below the ' + S.label + ' bar (' + money(S.targetArr) + '+)',
         'Your scale is roughly ' + Math.round(tRatio * 100) + '% of the typical ' + S.label + ' benchmark — a stage mismatch that caps valuation and invites down-round risk.',
         'Reframe the round size and stage, or build 6–12 months of growth first.');
-    } else if (tRatio < 0.6) {
+    } else if (tRatio < 0.5) {
       add(6, 7, 'warn', 'Revenue ' + money(i.revenue) + ' is below the typical ' + S.label + ' range (' + money(S.targetArr) + '+)',
         'You are at ' + Math.round(tRatio * 100) + '% of the typical ' + S.label + ' benchmark. Workable with outstanding growth, but it narrows your investor pool.',
         'Lead with growth rate and efficiency to compensate for scale.');
@@ -603,7 +607,7 @@
     var tiles = [
       { k: 'Annualised revenue', v: money(i.revenue), s: i.revenue <= 0 ? 'Pre-revenue' : (i.revMode === 'mrr' ? money(i.rawRev) + '/mo × 12' : 'ARR') },
       { k: 'YoY growth', v: i.growth + '%', s: 'benchmark ' + S.growthBench + '%' },
-      { k: 'Gross margin', v: i.grossMargin + '%', s: (mDelta >= 0 ? '+' : '') + mDelta + ' pts vs ' + sec.short },
+      { k: 'Gross margin', v: i.grossMargin + '%', s: mDelta === 0 ? 'at ' + sec.short + ' benchmark' : (mDelta > 0 ? '+' : '') + mDelta + ' pts vs ' + sec.short },
       { k: 'Monthly burn', v: money(i.monthlyBurn), s: money(burnAnnual) + ' / year' },
       { k: 'Runway', v: i.runway + ' mo', s: i.runway >= 18 ? '18+ healthy' : i.runway >= 9 ? 'acceptable' : 'thin' },
       { k: 'Burn multiple', v: i.monthlyBurn <= 0 ? 'Profitable' : ratio === null ? 'n/m' : ratio.toFixed(1) + '×', s: 'annual burn ÷ revenue' },
@@ -616,7 +620,13 @@
 
     /* top 3 flags + locked rest */
     var issues = flags.filter(function (f) { return f.severity !== 'pass'; }).length;
-    $('flag-count-chip').textContent = issues === 0 ? 'No critical flags — 10 checks reviewed' : issues + ' of 10 checks flagged';
+    $('flag-count-chip').textContent = issues === 0 ? 'No red flags — all 10 checks in range' : issues + ' of 10 checks flagged';
+    var flagsSub = $('flags-sub');
+    if (flagsSub) {
+      flagsSub.textContent = issues === 0
+        ? 'No critical red flags in the top checks — here are your three strongest signals.'
+        : 'Ranked by how much they move your valuation and close rate.';
+    }
     $('top-flags').innerHTML = flags.slice(0, 3).map(flagHtml).join('');
 
     var rest = flags.slice(3);

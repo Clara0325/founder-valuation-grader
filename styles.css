@@ -342,7 +342,7 @@ textarea:focus { outline: none; border-color: var(--emerald); background: #fff; 
 .bd-fill.low { background: linear-gradient(90deg, #EF4444, #F87171); }
 
 /* Metrics strip */
-.metrics-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.metrics-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 12px; margin-bottom: 20px; }
 .metric { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 15px; box-shadow: var(--shadow-sm); }
 .metric .k { display: block; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--slate-400); margin-bottom: 3px; }
 .metric .v { display: block; font-size: 1.12rem; font-weight: 800; color: var(--navy-800); letter-spacing: -0.02em; }
