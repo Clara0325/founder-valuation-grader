@@ -12,11 +12,11 @@
 window.VALU_LENS_CONFIG = {
   // $49 Full Investor-Grade Valuation & 10-Point Red-Flag Memo
   // e.g. "https://your-store.lemonsqueezy.com/checkout/buy/xxxxxxxx"
-  CHECKOUT_URL_MEMO: "",
+  CHECKOUT_URL_MEMO: "https://yukyong.gumroad.com/l/valulens-memo?wanted=true",
 
   // $199 1:1 Async Deal-Advisor Deck & Financial Model Review
   // e.g. "https://gumroad.com/l/valu-lens-review" or a PayPal link
-  CHECKOUT_URL_ADVISOR: "",
+  CHECKOUT_URL_ADVISOR: "https://yukyong.gumroad.com/l/valulens-advisor-review?wanted=true",
 
   // Optional lead form endpoint (Formspree, Basin, Google Apps Script, etc.).
   // When empty, the modal falls back to a prefilled request email.
